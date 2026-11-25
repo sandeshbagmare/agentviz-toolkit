@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentviz-toolkit"
+version = "0.1.0"
+description = "Large-data interactive charts as safe tools for any LLM, LangChain and LangGraph agent"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["duckdb>=1.4,<2", "plotly>=6,<7", "pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.20"]
+agents = ["langchain-core>=1,<2", "langgraph>=1,<2"]
+excel = ["openpyxl>=3.1,<4"]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8", "httpx>=0.28,<1", "ruff>=0.11,<1", "mypy>=1.15,<2", "build>=1.2,<2", "playwright>=1.50,<2"]
+all = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "python-multipart>=0.0.20", "langchain-core>=1,<2", "langgraph>=1,<2", "openpyxl>=3.1,<4"]
+
+[project.scripts]
+agentviz = "agentviz.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sandeshbagmare/agentviz-toolkit"
+Repository = "https://github.com/sandeshbagmare/agentviz-toolkit"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentviz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+
