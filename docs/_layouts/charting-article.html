@@ -1,17 +1,65 @@
 ---
-layout: default
 ---
-<link rel="stylesheet" href="{{ '/assets/css/charting.css' | relative_url }}">
-<article class="chart-article">
-  <nav class="chart-series-nav" aria-label="Charting research series">
-    <a href="{{ '/research/charting/' | relative_url }}">← Series guide</a>
-    <span>AI charting field guide</span>
-  </nav>
-  <div class="chart-article-body">
-    {{ content }}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103e32">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/charting.css' | relative_url }}">
+</head>
+<body>
+{% assign current_url = page.url | replace: 'index.html', '' %}
+{% assign series = 'Series guide~/research/charting/|ChatGPT~/charting/chatgpt/|Claude~/charting/claude/|Gemini~/charting/gemini/|Microsoft Copilot~/charting/microsoft-copilot/|Perplexity~/charting/perplexity/|Open WebUI~/charting/open-webui/|LibreChat~/charting/librechat/|LobeHub~/charting/lobehub/|AnythingLLM~/charting/anythingllm/|Dify~/charting/dify/' | split: '|' %}
+{% capture series_links %}
+  {% for entry in series %}
+    {% assign item = entry | split: '~' %}
+    <a href="{{ item[1] | relative_url }}"{% if current_url == item[1] %} aria-current="page"{% endif %}>{{ item[0] }}</a>
+  {% endfor %}
+{% endcapture %}
+<div class="chart-page">
+  <a class="chart-skip" href="#chart-main">Skip to article</a>
+  <header class="chart-mast">
+    <div class="chart-mast-inner">
+      <a class="chart-brand" href="{{ '/' | relative_url }}">AgentViz <span>Field Notes</span></a>
+      <nav aria-label="Primary">
+        <a href="{{ '/research/charting/' | relative_url }}">Series guide</a>
+        <a href="{{ '/research/charting/#comparison-table' | relative_url }}">Compare</a>
+        <a href="{{ '/research/20-charting-apps.html' | relative_url }}">Source study</a>
+        <a class="chart-source-link" href="https://github.com/sandeshbagmare/agentviz-toolkit">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="chart-layout">
+    <aside class="chart-rail" aria-label="Charting series navigation">
+      <div class="chart-rail-desktop">
+        <b>In this series</b>
+        <nav aria-label="Series articles">{{ series_links }}</nav>
+      </div>
+      <details class="chart-mobile-nav">
+        <summary>Browse the charting series</summary>
+        <nav aria-label="Series articles">{{ series_links }}</nav>
+      </details>
+    </aside>
+
+    <main id="chart-main" tabindex="-1">
+      <article class="chart-article">
+        {{ content | replace: '<table>', '<div class="chart-table-scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>' | replace: '</table>', '</table></div>' | replace: '<pre', '<pre tabindex="0"' }}
+        <nav class="chart-adjacent" aria-label="More research">
+          {% unless current_url == '/research/charting/' %}
+          <a href="{{ '/research/charting/' | relative_url }}">Return to the series guide</a>
+          {% endunless %}
+          <a href="{{ '/research/README.html' | relative_url }}">Full research library</a>
+        </nav>
+        <footer class="chart-footer">
+          <span>Evidence-led charting research · AgentViz</span>
+          <a href="https://github.com/sandeshbagmare/agentviz-toolkit">Browse source and contribute</a>
+        </footer>
+      </article>
+    </main>
   </div>
-  <nav class="chart-series-nav chart-series-nav-bottom" aria-label="Charting research series">
-    <a href="{{ '/research/charting/' | relative_url }}">Return to the series guide ↑</a>
-    <a href="{{ '/research/README.html' | relative_url }}">Full research library →</a>
-  </nav>
-</article>
+</div>
+</body>
+</html>
