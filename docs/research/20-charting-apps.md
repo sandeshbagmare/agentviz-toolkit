@@ -190,7 +190,7 @@ The public local `Visualizer` pipeline completed the repository's deterministic 
 | Mean bar by category | 20 | SQL mean aggregation, top 20 groups | 8.73 s | 9,434 bytes | 4,865,792 bytes |
 | Scatter | 2,000 | Deterministic value-hash sample; not uniform random | 6.15 s | 38,171 bytes | 4,894,618 bytes |
 
-The complete recorded run took **32.40 s** from generation through chart creation and cleanup; recorded process lifetime peak working set was **153,640,960 bytes**. These timings include one sample per chart, zero warmups, uncontrolled OS caches, and no browser run. The process-memory figure includes imports, CSV generation, and profiling; it is not chart-stage memory or a hard memory ceiling. The HTML embeds Plotly.js, so most of its size is the self-contained runtime. See the [raw run record][local-run] and [benchmark method](../../benchmarks/README.md).
+The complete recorded run took **32.40 s** from generation through chart creation and cleanup; recorded process lifetime peak working set was **153,640,960 bytes**. These timings include one sample per chart, zero warmups, uncontrolled OS caches, and no browser run. The process-memory figure includes imports, CSV generation, and profiling; it is not chart-stage memory or a hard memory ceiling. The HTML embeds Plotly.js, so most of its size is the self-contained runtime. See the [raw run record][local-run] and [benchmark method](../benchmarks/README.md).
 
 The query bounds shown here do not prove the same throughput or memory use in another file shape, machine, browser, provider, or concurrent workload. This is a local pipeline result, not a hosted-provider comparison.
 
@@ -254,4 +254,4 @@ No signed-in browser session was available in the automation profile at this che
 [lobe-snippet]: https://github.com/lobehub/lobehub/blob/ed829178f39eed9ea69b341985169c49c9613626/packages/builtin-tool-artboard/src/manifest.ts#L23-L60
 [anything-snippet]: https://github.com/Mintplex-Labs/anything-llm/blob/e08c4e94ba8898acc8b4b42f429b448ffe6c83b1/server/utils/agents/aibitat/plugins/rechart.js#L61-L78
 [dify-snippet]: https://github.com/langgenius/dify/blob/94a84cd49933da8e2ba31e0d8a79e4a2055e2fe4/web/app/components/base/markdown-blocks/code-block.tsx#L204-L221
-[local-run]: ../../benchmarks/results-2026-12-21.json
+[local-run]: ../benchmarks/results-2026-12-21.json
