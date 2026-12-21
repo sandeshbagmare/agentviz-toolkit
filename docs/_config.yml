@@ -1,0 +1,6 @@
+title: AgentViz Research
+description: Evidence-backed research on AI chart creation, dashboard artifacts, and scalable visualization.
+theme: jekyll-theme-minimal
+markdown: kramdown
+relative_links:
+  enabled: true

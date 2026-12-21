@@ -15,3 +15,8 @@ benchmarks/local/
 .env
 .env.*
 *.log
+.playwright-cli/
+test-results/
+.coverage
+coverage.xml
+htmlcov/

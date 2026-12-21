@@ -1,0 +1,176 @@
+{
+  "benchmark_version": 1,
+  "browser_measured": false,
+  "cache": {
+    "caveat": "Not OS-cache-cold: generation, hashing, and profiling precede charts; filesystem caches are not cleared. Each chart uses the production API.",
+    "state": "uncontrolled"
+  },
+  "charts": [
+    {
+      "artifacts": {
+        "html": {
+          "bytes": 4865798,
+          "path": "artifacts/9e09fe9eca2041e783453d177377671c.html"
+        },
+        "json": {
+          "bytes": 9440,
+          "path": "artifacts/9e09fe9eca2041e783453d177377671c.json"
+        }
+      },
+      "distinct_xy_pairs": 20,
+      "filtered_rows": 10000000,
+      "name": "bar_mean",
+      "plotted_rows": 20,
+      "request": {
+        "aggregation": "mean",
+        "bins": 40,
+        "chart_type": "bar",
+        "color": null,
+        "filters": [],
+        "max_points": 2000,
+        "title": null,
+        "top_k": 20,
+        "x": "category",
+        "y": "value"
+      },
+      "source_rows": 10000000,
+      "strategy": "Mean aggregation by x; top 20 groups",
+      "tool_payload_bytes": 581,
+      "wall_seconds": 6.213913900020998,
+      "warnings": [
+        "Distinct counts are approximate (DuckDB HyperLogLog) and exclude SQL NULL values.",
+        "Output groups truncated to top 20 by aggregate value across all color series."
+      ]
+    },
+    {
+      "artifacts": {
+        "html": {
+          "bytes": 4894618,
+          "path": "artifacts/da18193f829f41bd9873a13aa13af53f.html"
+        },
+        "json": {
+          "bytes": 38171,
+          "path": "artifacts/da18193f829f41bd9873a13aa13af53f.json"
+        }
+      },
+      "distinct_xy_pairs": 2000,
+      "filtered_rows": 10000000,
+      "name": "scatter_sample",
+      "plotted_rows": 2000,
+      "request": {
+        "aggregation": "mean",
+        "bins": 40,
+        "chart_type": "scatter",
+        "color": null,
+        "filters": [],
+        "max_points": 2000,
+        "title": null,
+        "top_k": 20,
+        "x": "value",
+        "y": "score"
+      },
+      "source_rows": 10000000,
+      "strategy": "Deterministic value-hash sample with stable value tie-breaks",
+      "tool_payload_bytes": 673,
+      "wall_seconds": 5.467470199975651,
+      "warnings": [
+        "Distinct counts are approximate (DuckDB HyperLogLog) and exclude SQL NULL values.",
+        "Sampled 2000 of 10000000 eligible rows by value hash; not a uniform random sample. Duplicates share a hash; stable within a DuckDB version."
+      ]
+    }
+  ],
+  "dataset": {
+    "bytes": 464777918,
+    "columns": [
+      {
+        "distinct_count": 9008951,
+        "dtype": "BIGINT",
+        "kind": "numeric",
+        "name": "id",
+        "null_count": 0
+      },
+      {
+        "distinct_count": 92,
+        "dtype": "VARCHAR",
+        "kind": "categorical",
+        "name": "category",
+        "null_count": 0
+      },
+      {
+        "distinct_count": 411,
+        "dtype": "DATE",
+        "kind": "temporal",
+        "name": "day",
+        "null_count": 0
+      },
+      {
+        "distinct_count": 7761,
+        "dtype": "DOUBLE",
+        "kind": "numeric",
+        "name": "value",
+        "null_count": 0
+      },
+      {
+        "distinct_count": 9115598,
+        "dtype": "DOUBLE",
+        "kind": "numeric",
+        "name": "score",
+        "null_count": 0
+      }
+    ],
+    "format": "csv",
+    "generation_threads": 1,
+    "generator": "duckdb-range-v2",
+    "generator_sql": "SELECT\n    i AS id,\n    'category_' || lpad(CAST(i % 100 AS VARCHAR), 3, '0') AS category,\n    DATE '2020-01-01' + CAST(i % 365 AS INTEGER) AS day,\n    CAST(i % 10000 AS DOUBLE) / 100.0 AS value,\n    CAST((i * 104729) % 10000019 AS DOUBLE) / 100000.0 AS score\nFROM range(10000000) AS source(i)",
+    "requested_rows": 10000000,
+    "retained": false,
+    "sha256": "328782aa058f0510958e62b29b617d2dd142ae8020a96fc8958f2154819b95c2",
+    "source_rows": 10000000
+  },
+  "machine": {
+    "architecture": "AMD64",
+    "logical_cpu_count": 8,
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "release": "11",
+    "system": "Windows"
+  },
+  "profile_warnings": [
+    "Distinct counts are approximate (DuckDB HyperLogLog) and exclude SQL NULL values."
+  ],
+  "resources": {
+    "memory_method": "Windows GetProcessMemoryInfo.PeakWorkingSetSize (bytes)",
+    "memory_note": "Not a per-stage peak or a process-tree metric",
+    "memory_scope": "process lifetime, including imports, generation, and any prior work",
+    "peak_process_bytes": 153669632,
+    "process_cpu_seconds": 39.390625
+  },
+  "settings": {
+    "max_points": 2000,
+    "memory_limit": "512MB",
+    "threads": 2
+  },
+  "started_at_utc": "2026-11-25T21:56:39.762909+00:00",
+  "timing_method": {
+    "chart_scope": "public Visualizer.chart including query, figure, and artifact writes",
+    "clock": "time.perf_counter",
+    "excluded": "interpreter/package imports, final report write, durable fsync, browser",
+    "implementation": "QueryPerformanceCounter()",
+    "resolution_seconds": 1e-07,
+    "samples_per_chart": 1,
+    "warmup_calls": 0
+  },
+  "timings_seconds": {
+    "charts_total": 11.681384099996649,
+    "generate": 9.405408899998292,
+    "hash_input": 2.0473692000377923,
+    "register_profile": 5.159082599973772,
+    "total": 28.497208099986892
+  },
+  "versions": {
+    "agentviz-toolkit": "0.1.0",
+    "duckdb": "1.5.6",
+    "plotly": "6.9.0",
+    "pydantic": "2.14.4",
+    "python": "3.12.16"
+  }
+}
