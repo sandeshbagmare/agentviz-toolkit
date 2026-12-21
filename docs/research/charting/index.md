@@ -1,3 +1,9 @@
+---
+title: "How AI assistants make charts"
+description: "A source-led field guide to charting, dashboards, and generated artifacts across five AI assistants and five open-source projects."
+layout: charting-article
+---
+
 # How AI assistants make charts
 
 **A source-led field guide to charting, dashboards, and generated artifacts**
