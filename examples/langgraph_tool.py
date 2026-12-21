@@ -5,8 +5,8 @@ Install the optional ``agents`` extra, then run from the repository root::
     python examples/langgraph_tool.py --output artifacts/langgraph
 
 The graph is START -> tools -> END. A hand-authored AIMessage supplies three
-tool calls instead of contacting a model. The host registers the synthetic CSV
-first; tools receive its returned dataset ID, never a file registration path.
+tool calls instead of contacting a model. The host creates and registers the
+synthetic CSV first; tools receive its returned dataset ID, never a file path.
 Output is JSON metadata, including local chart paths and reduction disclosures.
 See provider_agent.py for a separate optional model integration.
 """
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import tempfile
 from pathlib import Path
 
 from langchain_core.messages import AIMessage, ToolMessage
@@ -30,7 +31,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, default=Path("artifacts/langgraph"))
     args = parser.parse_args(argv)
 
-    data_path = Path(__file__).with_name("data.csv")
+    data_dir = tempfile.TemporaryDirectory(prefix="agentviz-example-")
+    data_path = Path(data_dir.name) / "data.csv"
+    data_path.write_text(
+        "date,region,units\n"
+        "2026-01-01,North,12\n"
+        "2026-01-01,South,8\n"
+        "2026-01-02,North,15\n"
+        "2026-01-02,South,11\n"
+        "2026-01-03,North,13\n"
+        "2026-01-03,South,9\n",
+        encoding="utf-8",
+    )
     visualizer = Visualizer(output_dir=args.output, allowed_roots=[data_path.parent])
     profile = visualizer.register(data_path, dataset_id="synthetic-sales")
     tools = create_visualization_tools(visualizer)
@@ -79,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(message, ToolMessage)
     }
     print(json.dumps({"dataset_id": profile.dataset_id, "tool_results": tool_results}, indent=2))
+    data_dir.cleanup()
     return 0
 
 
