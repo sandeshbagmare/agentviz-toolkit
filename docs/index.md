@@ -4,6 +4,8 @@ AgentViz is a local-first toolkit for bounded interactive charts from tabular da
 
 ## Provider and app research
 
+[Read the 11-page AI charting field guide](research/charting/index.md), with separate deep dives into ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity, Open WebUI, LibreChat, LobeHub, AnythingLLM, and Dify.
+
 Start with [how AI chat products create charts and dashboard-like views](research/20-charting-apps.md). It compares ChatGPT, Claude, Gemini, Microsoft Copilot, and Perplexity, then traces chart and artifact rendering through five popular open-source repositories with commit-pinned source links.
 
 [Browse the complete provider and rendering research](research/README.md), including OpenAI, Anthropic, Google, Microsoft, Perplexity, xAI, Mistral, and Qwen, plus Plotly, DuckDB, Vega-Lite, Datashader, reduction methods, formats, and security boundaries.
