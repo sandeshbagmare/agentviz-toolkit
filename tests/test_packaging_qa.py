@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+import sysconfig
 import textwrap
 import tomllib
 from pathlib import Path
@@ -100,7 +101,9 @@ def test_installed_entry_point_loads_the_public_cli() -> None:
 def test_console_and_module_entry_points_agree_outside_checkout(
     tmp_path: Path, arguments: list[str], status: int
 ) -> None:
-    executable = Path(sys.executable).with_name("agentviz.exe" if os.name == "nt" else "agentviz")
+    executable = Path(sysconfig.get_path("scripts")) / (
+        "agentviz.exe" if os.name == "nt" else "agentviz"
+    )
     assert executable.is_file(), "Install the distribution to generate its console entry point"
     environment = os.environ.copy()
     environment.pop("PYTHONPATH", None)
