@@ -180,7 +180,10 @@ body {
   font: 700 1.18rem/1.25 var(--chart-sans);
 }
 .chart-article p,
-.chart-article li { max-width: 65ch; }
+.chart-article li {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
 .chart-article p { margin: 0 0 1.2rem; line-height: 1.67; }
 .chart-article ul,
 .chart-article ol { padding-left: 1.35rem; margin: 0 0 1.2rem; }
