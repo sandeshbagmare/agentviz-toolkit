@@ -24,7 +24,7 @@
     <div class="chart-mast-inner">
       <a class="chart-brand" href="{{ '/' | relative_url }}">AgentViz <span>Field Notes</span></a>
       <nav aria-label="Primary">
-        <a href="{{ '/research/charting/' | relative_url }}">Series guide</a>
+        <a href="{{ '/research/charting/' | relative_url }}"{% if current_url == '/research/charting/' %} aria-current="page"{% endif %}>Series guide</a>
         <a href="{{ '/research/charting/#comparison-table' | relative_url }}">Compare</a>
         <a href="{{ '/research/20-charting-apps.html' | relative_url }}">Source study</a>
         <a class="chart-source-link" href="https://github.com/sandeshbagmare/agentviz-toolkit">GitHub</a>
@@ -46,7 +46,7 @@
 
     <main id="chart-main" tabindex="-1">
       <article class="chart-article">
-        {{ content | replace: '<table>', '<div class="chart-table-scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table>' | replace: '</table>', '</table></div>' | replace: '<pre', '<pre tabindex="0"' }}
+        {{ content | replace: '<table>', '<div class="chart-table-scroll" role="region" aria-label="Scrollable data table" tabindex="0"><noscript><span class="chart-table-hint chart-table-hint-noscript">Scroll horizontally to see all columns.</span></noscript><table>' | replace: '</table>', '</table></div>' | replace: '<pre', '<pre tabindex="0"' }}
         <nav class="chart-adjacent" aria-label="More research">
           {% unless current_url == '/research/charting/' %}
           <a href="{{ '/research/charting/' | relative_url }}">Return to the series guide</a>
@@ -61,5 +61,73 @@
     </main>
   </div>
 </div>
+<script>
+  (() => {
+    const article = document.querySelector('.chart-article');
+    if (!article) return;
+
+    const tables = [...article.querySelectorAll('.chart-table-scroll')];
+    const headings = [...article.querySelectorAll('h2, h3')];
+    const isGuide = {{ current_url | jsonify }} === '/research/charting/';
+    const updateTableRegions = () => tables.forEach((region, index) => {
+      const table = region.querySelector('table');
+      let heading;
+      for (let i = headings.length - 1; i >= 0; i -= 1) {
+        if (headings[i].compareDocumentPosition(region) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          heading = headings[i];
+          break;
+        }
+      }
+      const overflow = table.scrollWidth > region.clientWidth;
+      region.dataset.overflow = String(overflow);
+      if (overflow) {
+        region.setAttribute('role', 'region');
+        const label = table.querySelector('caption')?.textContent.trim() || heading?.textContent.trim() || 'Data table';
+        region.setAttribute('aria-label', `Table ${index + 1}: ${label}`);
+        region.setAttribute('aria-describedby', `chart-table-hint-${index + 1}`);
+        region.tabIndex = 0;
+      } else {
+        region.removeAttribute('role');
+        region.removeAttribute('aria-label');
+        region.removeAttribute('aria-describedby');
+        region.removeAttribute('tabindex');
+      }
+    });
+
+    tables.forEach((region, index) => {
+      region.setAttribute('role', 'region');
+      region.tabIndex = 0;
+      const hint = document.createElement('span');
+      hint.className = 'chart-table-hint';
+      hint.textContent = 'Scroll horizontally to see all columns.';
+      hint.id = `chart-table-hint-${index + 1}`;
+      region.setAttribute('aria-describedby', hint.id);
+      region.append(hint);
+    });
+    updateTableRegions();
+    window.addEventListener('resize', updateTableRegions, { passive: true });
+
+    if (isGuide) return;
+    const sectionHeadings = headings.filter(heading => heading.tagName === 'H2' &&
+      !/^(in a minute|sources and evidence scope|evidence boundary|what the evidence does not|what this evidence does not)/i.test(heading.textContent.trim()));
+    if (sectionHeadings.length < 6) return;
+    const contents = document.createElement('details');
+    contents.className = 'chart-contents';
+    const summary = document.createElement('summary');
+    summary.textContent = 'On this page';
+    const list = document.createElement('ol');
+    sectionHeadings.forEach(heading => {
+      if (!heading.id) return;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent.trim();
+      item.append(link);
+      list.append(item);
+    });
+    contents.append(summary, list);
+    sectionHeadings[0].before(contents);
+  })();
+</script>
 </body>
 </html>
